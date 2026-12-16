@@ -36,5 +36,5 @@ protocol GenreListInteractorProtocol: Sendable {
 // Presenter -> Router
 @MainActor
 protocol GenreListRouterProtocol: AnyObject {
-    func showMovies(for genres: Genre)
+    func showMovies(for genre: Genre)
 }
