@@ -11,11 +11,13 @@
     ],
   },
   "files": [
-    { "path": ".gitignore", "target-membership": [ "movix/resources" ] },
+    { "path": ".gitignore" },
     {
       "kind": "group",
       "path": "Config",
       "children": [
+        { "path": "Secrets.example.xcconfig" },
+        { "path": "App.xcconfig" },
         { "path": "Secrets.xcconfig" },
       ],
     }, {
@@ -51,6 +53,10 @@
       "id": "8D2B67FB30D1A0E000EBEDB6",
       "product": "Products/movix.app",
       "product-type": "application",
+      "specialized-configurations": [
+        { "name": "Debug", "file": "Config/App.xcconfig" },
+        { "name": "Release", "file": "Config/App.xcconfig" },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -110,17 +116,21 @@
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "L26CH9J4A9",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "IPHONEOS_DEPLOYMENT_TARGET": "27.3",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.6",
         "MARKETING_VERSION": "1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.ydhstj.movixTests",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "SUPPORTS_MACCATALYST": "NO",
+        "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD": "NO",
+        "SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD": "NO",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_EMIT_LOC_STRINGS": "NO",
         "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
-        "SWIFT_VERSION": "5.0",
-        "TARGETED_DEVICE_FAMILY": "1,2",
+        "SWIFT_VERSION": "6.0",
+        "TARGETED_DEVICE_FAMILY": "1",
         "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/movix.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/movix",
       },
     }, {

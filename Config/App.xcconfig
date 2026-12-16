@@ -1,0 +1,10 @@
+//
+//  App.xcconfig
+//  movix
+//
+//  Created by Yudha on 16/12/26.
+//
+
+TMDB_ACCESS_TOKEN =
+
+#include? "Secrets.xcconfig"
