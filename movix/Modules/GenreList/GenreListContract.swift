@@ -29,7 +29,7 @@ protocol GenreListPresenterProtocol: AnyObject {
 }
 
 // Presenter -> Interactor
-protocol GenreListInteractorProtocol: AnyObject {
+protocol GenreListInteractorProtocol: Sendable {
     func fetchGenres() async throws -> [Genre]
 }
 
