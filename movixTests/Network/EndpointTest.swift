@@ -35,7 +35,7 @@ struct EndpointTest {
             Endpoint.reviews(movieID: 1, page: 2).url(baseURL: baseURL)?.absoluteString == "https://api.themoviedb.org/3/movie/1/reviews?page=2"
         )
         #expect(
-            Endpoint.videos(moviewID: 3).url(baseURL: baseURL)?.absoluteString == "https://api.themoviedb.org/3/movie/3/videos"
+            Endpoint.videos(movieID: 3).url(baseURL: baseURL)?.absoluteString == "https://api.themoviedb.org/3/movie/3/videos"
         )
     }
 }
