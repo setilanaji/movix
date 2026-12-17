@@ -64,9 +64,7 @@ final class APIClient: APIClientProtocol {
         }
         
         do {
-            let decoder = JSONDecoder()
-            decoder.keyDecodingStrategy = .convertFromSnakeCase
-            return try decoder.decode(Response.self, from: data)
+            return try JSONDecoder.tmdb.decode(Response.self, from: data)
         } catch {
             throw NetworkError.decoding
         }
