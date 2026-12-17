@@ -16,14 +16,27 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
-        let navigationController = UINavigationController(rootViewController: ViewController()
-        )
+        let navigationController = UINavigationController(rootViewController: makeGenreList())
         navigationController.navigationBar.prefersLargeTitles = true
         
         let window = UIWindow(windowScene: windowScene)
         window.rootViewController = navigationController
         window.makeKeyAndVisible()
         self.window = window
+    }
+    
+    private func makeGenreList() -> UIViewController {
+        let interactor = GenreListInteractor(apiClient: APIClient(accessToken: AppConfig.tmdbAccessToken))
+        let presenter = GenreListPresenter(interactor: interactor, router: TemporaryRouter())
+        let view = GenreListViewController(presenter: presenter)
+        presenter.view = view
+        return view
+    }
+    
+    private final class TemporaryRouter: GenreListRouterProtocol {
+        func showMovies(for genre: Genre) {
+            print("selected", genre.name)
+        }
     }
 }
 

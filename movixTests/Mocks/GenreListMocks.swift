@@ -25,6 +25,22 @@ final class MockGenreListInteractor: GenreListInteractorProtocol,
 }
 
 @MainActor
+final class MockGenreListPresenter: GenreListPresenterProtocol {
+    
+    private(set) var viewDidLoadCount = 0
+    
+    func viewDidLoad() {
+        viewDidLoadCount += 1
+    }
+    
+    func didPullToRefresh() {}
+    
+    func didTapRetry() {}
+    
+    func didSelectGenre(id: Int) {}
+}
+
+@MainActor
 final class MockGenreListView: GenreListViewProtocol {
     private(set) var renderedStates: [ViewState<[GenreViewModel]>] = []
     

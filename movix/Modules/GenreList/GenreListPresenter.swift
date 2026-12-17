@@ -18,10 +18,9 @@ final class GenreListPresenter: GenreListPresenterProtocol {
     
     private(set) var loadTask: Task<Void, Never>?
     
-    init(interactor: any GenreListInteractorProtocol, router: any GenreListRouterProtocol, loadTask: Task<Void, Never>? = nil) {
+    init(interactor: any GenreListInteractorProtocol, router: any GenreListRouterProtocol) {
         self.interactor = interactor
         self.router = router
-        self.loadTask = loadTask
     }
     
     func viewDidLoad() {
