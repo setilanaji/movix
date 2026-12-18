@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum ListFooter: Equatable, Sendable {
+enum ListFooter: Hashable, Sendable {
     case none
     case loading
     case error(message: String)

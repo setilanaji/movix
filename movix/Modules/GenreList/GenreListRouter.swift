@@ -11,11 +11,14 @@ import UIKit
 final class GenreListRouter: GenreListRouterProtocol {
     weak var viewController: UIViewController?
     
+    private let apiClient: any APIClientProtocol
+    
+    init(apiClient: any APIClientProtocol) {
+        self.apiClient = apiClient
+    }
+    
     func showMovies(for genre: Genre) {
-        let placeholder = UIViewController()
-        placeholder.title = genre.name
-        placeholder.view.backgroundColor = .systemBackground
-        
-        viewController?.navigationController?.pushViewController(placeholder, animated: true)
+        let movieList = MovieListBuilder.build(genre: genre, apiClient: apiClient)
+        viewController?.navigationController?.pushViewController(movieList, animated: true)
     }
 }

@@ -46,3 +46,16 @@ final class MockMovieListRouter: MovieListRouterProtocol {
         shownMovies.append(movie)
     }
 }
+
+@MainActor
+final class MockMovieListPresenter: MovieListPresenterProtocol {
+    let title = "Action"
+    private(set) var viewDidLoadCount = 0
+
+    func viewDidLoad() { viewDidLoadCount += 1 }
+    func didPullToRefresh() {}
+    func didTapRetry() {}
+    func didScrollNearEnd() {}
+    func didTapRetryNextPage() {}
+    func didSelectMovie(id: Int) {}
+}
