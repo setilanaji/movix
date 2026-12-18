@@ -11,9 +11,15 @@ import UIKit
 final class MovieDetailRouter: MovieDetailRouterProtocol {
     weak var viewController: UIViewController?
 
+    private let apiClient: any APIClientProtocol
     private let openURL: @MainActor (URL) -> Void
 
-    init(openURL: @escaping @MainActor (URL) -> Void = { UIApplication.shared.open($0) }) {
+    init(
+        apiClient: any APIClientProtocol,
+        openURL: @escaping @MainActor (URL) -> Void = { UIApplication.shared.open($0)
+        }
+    ) {
+        self.apiClient = apiClient
         self.openURL = openURL
     }
 
@@ -22,9 +28,7 @@ final class MovieDetailRouter: MovieDetailRouterProtocol {
     }
 
     func showReviews(movieID: Int, title: String) {
-        let placeholder = UIViewController()
-        placeholder.title = "Reviews"
-        placeholder.view.backgroundColor = .systemBackground
-        viewController?.navigationController?.pushViewController(placeholder, animated: true)
+        let reviews = ReviewListBuilder.build(movieID: movieID, movieTitle: title, apiClient: apiClient)
+        viewController?.navigationController?.pushViewController(reviews, animated: true)
     }
 }
