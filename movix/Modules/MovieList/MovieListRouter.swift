@@ -11,10 +11,14 @@ import UIKit
 final class MovieListRouter: MovieListRouterProtocol {
     weak var viewController: UIViewController?
 
+    private let apiClient: any APIClientProtocol
+
+    init(apiClient: any APIClientProtocol) {
+        self.apiClient = apiClient
+    }
+
     func showDetail(for movie: Movie) {
-        let placeholder = UIViewController()
-        placeholder.title = movie.title
-        placeholder.view.backgroundColor = .systemBackground
-        viewController?.navigationController?.pushViewController(placeholder, animated: true)
+        let detail = MovieDetailBuilder.build(movie: movie, apiClient: apiClient)
+        viewController?.navigationController?.pushViewController(detail, animated: true)
     }
 }

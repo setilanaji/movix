@@ -15,4 +15,3 @@ struct Genre: Decodable, Hashable, Identifiable, Sendable {
 struct GenreListResponse: Decodable, Sendable {
     let genres: [Genre]
 }
-

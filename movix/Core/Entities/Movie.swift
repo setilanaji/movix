@@ -15,5 +15,3 @@ struct Movie: Decodable, Hashable, Identifiable, Sendable {
     let releaseDate: String?
     let voteAverage: Double
 }
-
-

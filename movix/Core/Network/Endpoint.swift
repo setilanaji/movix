@@ -29,7 +29,10 @@ extension Endpoint {
     )
     
     static func movieDetail(id: Int) -> Endpoint {
-        Endpoint(path: "3/movie/\(id)")
+        Endpoint(
+            path: "3/movie/\(id)",
+            queryItems: [URLQueryItem(name: "append_to_response", value: "videos")]
+        )
     }
     
     static func discoverMovies(genreID: Int, page: Int) -> Endpoint {

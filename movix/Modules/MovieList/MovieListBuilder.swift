@@ -11,7 +11,7 @@ import UIKit
 enum MovieListBuilder {
     static func build(genre: Genre, apiClient: any APIClientProtocol) -> UIViewController {
         let interactor = MovieListInteractor(apiClient: apiClient)
-        let router = MovieListRouter()
+        let router = MovieListRouter(apiClient: apiClient)
         let presenter = MovieListPresenter(genre: genre, interactor: interactor, router: router)
         let view = MovieListViewController(presenter: presenter)
         

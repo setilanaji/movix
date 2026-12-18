@@ -38,4 +38,11 @@ struct EndpointTest {
             Endpoint.videos(movieID: 3).url(baseURL: baseURL)?.absoluteString == "https://api.themoviedb.org/3/movie/3/videos"
         )
     }
+    
+    @Test func movieDetailAlsoAsksForVideos() {
+        #expect(
+            Endpoint.movieDetail(id: 550).url(baseURL: baseURL)?.absoluteString
+                == "https://api.themoviedb.org/3/movie/550?append_to_response=videos"
+        )
+    }
 }
