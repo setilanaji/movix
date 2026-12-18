@@ -4,6 +4,10 @@ A native iOS app for browsing movies from [TMDB](https://www.themoviedb.org): pi
 
 Built with UIKit, XIBs and the VIPER architecture.
 
+| Genres | Movies | Detail | Reviews |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/genres.png" width="200" alt="List of movie genres"> | <img src="docs/screenshots/movies.png" width="200" alt="Drama movies with posters, years and ratings"> | <img src="docs/screenshots/detail.png" width="200" alt="Interstellar detail with backdrop, poster, info, overview, Watch Trailer and Reviews buttons"> | <img src="docs/screenshots/reviews.png" width="200" alt="Interstellar reviews, each cut to 8 lines"> |
+
 ## Requirements
 
 - Xcode 27.3 or later
@@ -122,3 +126,7 @@ movix/
 - **No offline cache.** Data is fetched each time; images are cached in memory only.
 - **English only.** Strings aren't localized yet (Bahasa Indonesia would be next).
 - **No UI tests.** These would need a stubbed network to be reliable.
+
+## Credits
+
+Movie data and images come from [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB.
